@@ -2,6 +2,7 @@
 ## 将得到的所有ID收集起来,成一个新的List集合保存到另一个stream流保存起来
         List<Long> labelIdList=couponLabelList.stream().map(CouponLabel::getLabelId).distinct().collect(Collectors.toList());
  # Stream.filter() 
+## 将满足条件的保存到一个新的stream流中保存起来
         goodsDtVo.getGoodsUnitVoList().stream()
                 .filter(goodsUnitVo -> goodsUnitVo.getGoodsUnit().equals(goodsDtVo.getGoodsUnit()))
                 .collect(Collectors.toList()).stream().findFirst()
@@ -9,5 +10,5 @@
         IntStream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
                 .filter(n -> n % 2 != 0)
                 .forEach(System.out::println);
-## 将满足条件的保存到一个新的stream流中保存起来
+
    
