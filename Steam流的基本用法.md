@@ -10,5 +10,11 @@
         IntStream.of(1, 2, 3, 4, 5, 6, 7, 8, 9)
                 .filter(n -> n % 2 != 0)
                 .forEach(System.out::println);
+# Stream.reduce()
+## 不同于其他的是:他是一个聚合函数,一般将得到的结果再进行计算,得到一个新的stream流保存起来
+       List<Integer> integers=Arrays.asList(1,2,3,4,5,6,7,8,9,10);
+       Integer reduce = integers.stream().reduce(0,(integer1,integer2) ->integer1+integer2);
+       System.out.println(reduce);
+
 
    
