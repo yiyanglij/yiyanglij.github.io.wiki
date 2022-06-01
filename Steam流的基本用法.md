@@ -16,8 +16,8 @@
        Integer reduce = integers.stream().reduce(0,(integer1,integer2) ->integer1+integer2);
        System.out.println(reduce);
 ## 计算对象中属性的价格
-       BigDecimal sum=id1.stream().map(x ->x.getGoodsOrigtinalPrice()).reduce(BigDecimal.ZERO,BigDecimal::add);
 ### reduct(初始值,数据类型::对应的操作)
+       BigDecimal sum=id1.stream().map(x ->x.getGoodsOrigtinalPrice()).reduce(BigDecimal.ZERO,BigDecimal::add);
 ## 获取最大值/获取最小值
 ### 方法一
        Optional<Integer> max1=integers.stream().reduce(Integer::max);
