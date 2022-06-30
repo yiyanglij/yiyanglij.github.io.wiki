@@ -29,6 +29,18 @@
        if(max1.isPresent){
             System.out.println(max2);
        }
-       
+# List转Map
+       	Map<String, User> userMap= userList.stream().collect(Collectors.toMap(User::getName, Function.identity(),(key1, key2)->key2));
+# Map转List 
+        List<User> userList = userMap.entrySet().stream().map(e ->e.getValue()).collect(Collectors.toList());
+# 做判断的几种方法
+## 有一个满足条件返回true
+        userList.stream().anyMatch(user -> user.getHeight() > 175);
+## 全部满足返回true
+        userList.stream().allMatch(user -> user.getHeight() > 175);
+## 都不满足返回true
+        userList.stream().noneMatch(user -> user.getHeight() > 175);
+
+
 
    
