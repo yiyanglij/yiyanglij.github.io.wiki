@@ -7,6 +7,23 @@
 # 2：自定义Realm继承AuthorizingRealm
 ## 实现两个方法doGetAuthorizationInfo和doGetAuthenticationInfo
 ### doGetAuthorizationInfo： 该方法用于定义用户在shiro中的安全权限,也就是说我们可以在这个方法中告诉shiro当前登录的用户具有访问哪些路径或资源的权限；
+      package com.example.realm;
+
+      import com.example.entity.Permission;
+      import com.example.entity.Role;
+      import com.example.entity.User;
+      import com.example.service.PermissionService;
+      import com.example.service.RoleService;
+      import com.example.service.UserService;
+      import org.apache.shiro.authc.*;
+      import org.apache.shiro.authz.AuthorizationInfo;
+      import org.apache.shiro.authz.SimpleAuthorizationInfo;
+      import org.apache.shiro.realm.AuthorizingRealm;
+      import org.apache.shiro.subject.PrincipalCollection;
+      import org.springframework.util.StringUtils;
+
+      import javax.annotation.Resource;
+      import java.util.*;
       @Override
       protected AuthorizationInfo doGetAuthorizationInfo(PrincipalCollection principals) {
         String username  =(String) getAvailablePrincipal(principals);
@@ -69,6 +86,16 @@
         return simpleAuthenticationInfo;
        }
 # 3：将我们自定义的realm和securityManager加入到spring容器中
+      import com.example.realm.LoginAuthorizingRealm;
+      import org.apache.shiro.mgt.SecurityManager;
+      import org.apache.shiro.realm.Realm;
+      import org.apache.shiro.spring.web.ShiroFilterFactoryBean;
+      import org.apache.shiro.web.mgt.DefaultWebSecurityManager;
+      import org.springframework.context.annotation.Bean;
+      import org.springframework.context.annotation.Configuration;
+
+      import java.util.LinkedHashMap;
+      import java.util.Map;
       @Configuration
       public class ShiroConfig {
       //配置realm
@@ -188,4 +215,18 @@
        }
 
      }
+# 5新增exception，对于报AuthorizationException异常进行处理
+     import org.apache.shiro.authz.AuthorizationException;
+     import org.springframework.web.bind.annotation.ControllerAdvice;
+     import org.springframework.web.bind.annotation.ExceptionHandler;
+     import org.springframework.web.bind.annotation.ResponseBody;
+
+     @ControllerAdvice
+     public class ShiroExceptionHandle {
+     @ExceptionHandler(AuthorizationException.class)
+     @ResponseBody
+         public String unAuth(AuthorizationException e){
+            return "noAuth:"+e.getMessage();
+         }
+    }
 
